@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Target Analytics — анализ мишеней</title>
+<meta name="description" content="Target Analytics — приложение для анализа мишеней: кучность, СТП и поправки по фото. Распознавание пробоин прямо на телефоне.">
+<link rel="icon" href="favicon.png">
+<style>
+  :root {
+    --bg: #0D0D0E; --surface: #18181A; --border: #333337;
+    --text: #F4F4F5; --muted: #9B9BA1; --accent: #EB0029; --beige: #D8C7A3;
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--text); font: 17px/1.6 system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif; }
+  main { max-width: 860px; margin: 0 auto; padding: 48px 16px 64px; }
+  header { display: flex; align-items: center; gap: 20px; }
+  header img { width: 88px; height: 88px; border-radius: 22px; flex: none; }
+  h1 { margin: 0; font-size: clamp(30px, 6vw, 44px); line-height: 1.1; font-weight: 600; }
+  .tagline { margin: 6px 0 0; color: var(--beige); }
+  .lead { margin: 32px 0 0; font-size: 19px; color: #D4D4D8; max-width: 640px; }
+  .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 12px; margin: 36px 0 0; }
+  .card { background: var(--surface); border: 1px solid var(--border); border-radius: 16px; padding: 18px 20px; }
+  .card h2 { margin: 0 0 6px; font-size: 17px; font-weight: 600; }
+  .card p { margin: 0; color: var(--muted); font-size: 15px; }
+  .card h2::before { content: ''; display: inline-block; width: 8px; height: 8px; margin: 0 10px 2px 0; border-radius: 50%; background: var(--accent); }
+  .privacy { margin: 36px 0 0; padding: 20px; border-left: 2px solid var(--beige); background: var(--surface); border-radius: 0 16px 16px 0; }
+  .privacy h2 { margin: 0 0 6px; font-size: 18px; color: var(--beige); }
+  .privacy p { margin: 0; color: #D4D4D8; }
+  .download { margin: 36px 0 0; }
+  .badge { display: inline-block; padding: 12px 20px; border-radius: 12px; background: var(--text); color: var(--bg); font-weight: 600; text-decoration: none; }
+  .badge.soon { background: transparent; color: var(--muted); border: 1px solid var(--border); font-weight: 500; }
+  footer { margin: 56px 0 0; padding: 20px 0 0; border-top: 1px solid var(--border); color: var(--muted); font-size: 14px; display: flex; flex-wrap: wrap; gap: 8px 24px; }
+  footer a { color: var(--beige); }
+  .en { color: var(--muted); font-size: 15px; margin: 40px 0 0; }
+</style>
+</head>
+<body>
+<main>
+  <header>
+    <img src="icon.png" alt="Значок Target Analytics">
+    <div>
+      <h1>Target Analytics</h1>
+      <p class="tagline">Анализ мишеней: кучность, СТП и поправки</p>
+    </div>
+  </header>
+
+  <p class="lead">Сфотографируйте мишень — приложение найдёт пробоины, посчитает кучность и среднюю точку попадания и подскажет поправки.</p>
+
+  <section class="grid">
+    <div class="card"><h2>Авторазметка пробоин</h2><p>Нейросеть находит пробоины на фото. Разметку можно поправить вручную.</p></div>
+    <div class="card"><h2>Кучность и СТП</h2><p>Средняя точка попадания, рассеивание и поправки в сантиметрах или в дюймах.</p></div>
+    <div class="card"><h2>История и группы</h2><p>Сохраняйте мишени и сравнивайте результаты от стрельбы к стрельбе.</p></div>
+    <div class="card"><h2>Русский и английский</h2><p>Отечественная и западная системы показателей.</p></div>
+  </section>
+
+  <section class="privacy">
+    <h2>Фото остаются у вас</h2>
+    <p>Распознавание работает прямо на телефоне. Без аккаунта приложение ничего не отправляет в интернет. Аккаунт нужен только для Pro и переноса истории между устройствами.</p>
+  </section>
+
+  <section class="download">
+    <span class="badge soon">Скоро в RuStore</span>
+  </section>
+
+  <p class="en">Target Analytics finds bullet holes on a photo of your target, calculates group size and the mean point of impact and suggests sight corrections. Photos are processed on your device.</p>
+
+  <footer>
+    <span>© Target Analytics</span>
+    <a id="privacy" href="#">Политика конфиденциальности</a>
+    <a id="delete" href="#">Удаление аккаунта</a>
+  </footer>
+</main>
+<script>
+  // Страницы политики и удаления аккаунта показывает сервер приложения
+  // на поддомене api. того же домена (см. ОБЛАКО-настройка.docx, шаг 19)
+  var host = location.hostname.replace(/^www\./, '');
+  if (host && host.indexOf('.') > 0 && !/github\.io$/.test(host)) {
+    document.getElementById('privacy').href = 'https://api.' + host + '/privacy';
+    document.getElementById('delete').href = 'https://api.' + host + '/delete-account';
+  }
+</script>
+</body>
+</html>
